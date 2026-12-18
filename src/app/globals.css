@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+
+/* Phone input themed with shadcn tokens */
+.phone-input.react-international-phone-input-container {
+  --react-international-phone-height: 40px;
+  --react-international-phone-border-radius: 0.4rem;
+  --react-international-phone-font-size: 14px;
+  --react-international-phone-border-color: var(--border);
+  --react-international-phone-background-color: var(--card);
+  --react-international-phone-text-color: var(--foreground);
+
+  --react-international-phone-country-selector-background-color: var(--background);
+  --react-international-phone-country-selector-background-color-hover: var(--muted);
+
+  --react-international-phone-dropdown-item-background-color: var(--popover);
+  --react-international-phone-dropdown-item-text-color: var(--popover-foreground);
+  --react-international-phone-dropdown-item-dial-code-color: var(--muted-foreground);
+  --react-international-phone-selected-dropdown-item-background-color: var(--muted);
+  --react-international-phone-selected-dropdown-item-text-color: var(--foreground);
+  --react-international-phone-selected-dropdown-item-dial-code-color: var(--muted-foreground);
+  --react-international-phone-dropdown-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  width: 100%;
+}
+
+.phone-input .react-international-phone-input {
+  flex: 1;
+  width: 100%;
+}
+
+.phone-input .react-international-phone-country-selector-dropdown {
+  z-index: 60;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+/* Dark scrollbar for the countries list */
+.dark .phone-input {
+  color-scheme: dark;
+}
+
+
+:root {
+  --background: #f4f5f99d;
+  --foreground: #0f1729;
+  --card: #ffffff;
+  --muted: #f1f3f7;
+  --muted-foreground: #6c757d;
+  --border: #e9ecef;
+  --primary: #0084ff;
+  --primary-foreground: #ffffff;
+  --destructive: #ff4d4f;
+
+  --vip: #f5a623;
+  --vip-foreground: #ffffff;
+  --tier-normal: #e6f7ff;
+  --tier-normal-foreground: #1890ff;
+  --tier-low: #f5f5f5;
+  --tier-low-foreground: #595959;
+
+  /* --sidebar: #11141e; */
+  --sidebar-foreground: #8c93a6;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0b1020;
+  --foreground: #e8ecf4;
+  --card: #121933;
+  --muted: #252a3c;
+  --muted-foreground: #8a94a6;
+  --border: #2a2f44;
+  --primary: #0084ff;
+  --primary-foreground: #ffffff;
+  --destructive: #ff4d4f;
+
+  --vip: #d48806;
+  --vip-foreground: #ffffff;
+  --tier-normal: #112a45;
+  --tier-normal-foreground: #40a9ff;
+  --tier-low: #262626;
+  --tier-low-foreground: #bfbfbf;
+
+  /* --sidebar: #11141e; */
+  --sidebar-foreground: #8c93a6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-vip: var(--vip);
+  --color-vip-foreground: var(--vip-foreground);
+  --color-tier-normal: var(--tier-normal);
+  --color-tier-normal-foreground: var(--tier-normal-foreground);
+  --color-tier-low: var(--tier-low);
+  --color-tier-low-foreground: var(--tier-low-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
