@@ -1,8 +1,8 @@
 import z from "zod";
-import { Translations } from "../types/global";
-import { UpdateProfileFields } from "../types/auth";
+// import { Translations } from "../types/global";
+// import { UpdateProfileFields } from "../types/auth";
 
-export const updateProfileSchema = (t: Translations) =>
+export const updateProfileSchema = (t: any) =>
     z.object({
         firstName: z
             .string(t("validations.firstName-required"))
@@ -24,7 +24,8 @@ export const updateProfileSchema = (t: Translations) =>
             .optional(),
     });
 
-export const defaultFormValues: UpdateProfileFields = {
+// export const defaultFormValues: UpdateProfileFields = {
+export const defaultFormValues: any = {
     firstName: "",
     lastName: "",
     email: "",

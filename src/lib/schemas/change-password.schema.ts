@@ -1,7 +1,7 @@
 import z from "zod";
-import { Translations } from "../types/global";
+// import { Translations } from "../types/global";
 
-export const changePasswordSchema = (t: Translations) =>
+export const changePasswordSchema = (t: any) =>
     z
         .object({
             password: z.string().min(1, t("validations.current-password-required")),

@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { Translations } from "../types/global";
+// import { Translations } from "../types/global";
 
-export const otpStepSchema = (t: Translations) =>
+export const otpStepSchema = (t: any) =>
     z.object({
         resetCode: z
             .string()
