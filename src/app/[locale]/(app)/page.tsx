@@ -1,76 +1,3 @@
-// import { auth } from "@/auth";
-// import { api } from "@/lib/api";
-// import { money } from "@/lib/utils";
-// import { Dashboard } from "@/lib/types";
-// import { redirect } from "@/i18n/navigation";
-// import { DashboardCharts } from "./dashboard-charts";
-// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-// import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
-
-
-// export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
-//   const { locale } = await params;
-//   setRequestLocale(locale);
-//   const session = await auth();
-//   if (session?.user.role === "SUPER_ADMIN") return redirect({ href: "/admin/tenants", locale });
-
-//   const t = await getTranslations("dashboard");
-//   const data = await api<Dashboard>("/dashboard");
-//   const l = (await getLocale()) as string;
-
-//   const stats = [
-//     { label: t("customers"), value: data.totals.customers.toLocaleString(l) },
-//     { label: t("vip"), value: data.totals.vip.toLocaleString(l) },
-//     { label: t("revenue"), value: money(data.totals.revenue, l) },
-//     { label: t("openDeals"), value: data.totals.openDeals.toLocaleString(l) },
-//     { label: t("conversion"), value: `${data.totals.conversionRate.toLocaleString(l)}%` },
-//     { label: t("openTasks"), value: data.totals.tasksOpen.toLocaleString(l) }
-//   ];
-
-//   return (
-//     <div className="space-y-6">
-//       <h1 className="text-xl font-semibold">{t("title")}</h1>
-//       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
-//         {stats.map((s) => (
-//           <Card key={s.label}>
-//             <CardContent className="pt-4">
-//               <p className="text-xs text-muted-foreground">{s.label}</p>
-//               <p className="mt-1 text-xl font-semibold">{s.value}</p>
-//             </CardContent>
-//           </Card>
-//         ))}
-//       </div>
-
-//       <DashboardCharts
-//         locale={l}
-//         revenueByMonth={data.revenueByMonth}
-//         tiers={data.tiers}
-//         pipeline={data.pipeline.map((p) => ({ name: l === "ar" && p.nameAr ? p.nameAr : p.name, value: p.value, count: p.count, color: p.color }))}
-//         labels={{ revenue: t("revenueByMonth"), tiers: t("tierMix"), pipeline: t("pipelineValue"), VIP: "VIP", NORMAL: t("normal"), LOW: t("low") }}
-//       />
-
-//       <Card>
-//         <CardHeader><CardTitle>{t("topAgents")}</CardTitle></CardHeader>
-//         <CardContent>
-//           {data.topAgents.length === 0 ? (
-//             <p className="text-sm text-muted-foreground">{t("noWonDeals")}</p>
-//           ) : (
-//             <ul className="divide-y">
-//               {data.topAgents.map((a, i) => (
-//                 <li key={a.name} className="flex items-center justify-between py-2 text-sm">
-//                   <span>{i + 1}. {a.name}</span>
-//                   <span className="text-muted-foreground">{a.deals} · {money(a.value, l)}</span>
-//                 </li>
-//               ))}
-//             </ul>
-//           )}
-//         </CardContent>
-//       </Card>
-//     </div>
-//   );
-// }
-
-
 import { auth } from "@/auth";
 import { api } from "@/lib/api";
 import { money } from "@/lib/utils";
@@ -91,12 +18,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const l = (await getLocale()) as string;
 
   const stats = [
-    { label: t("customers"), value: data.totals.customers.toLocaleString(l), icon: Users, color: "text-blue-500 bg-blue-500/10" },
-    { label: t("vip"), value: data.totals.vip.toLocaleString(l), icon: Crown, color: "text-amber-500 bg-amber-500/10" },
-    { label: t("revenue"), value: money(data.totals.revenue, l), icon: DollarSign, color: "text-emerald-500 bg-emerald-500/10" },
-    { label: t("openDeals"), value: data.totals.openDeals.toLocaleString(l), icon: Briefcase, color: "text-indigo-500 bg-indigo-500/10" },
-    { label: t("conversion"), value: `${data.totals.conversionRate.toLocaleString(l)}%`, icon: TrendingUp, color: "text-purple-500 bg-purple-500/10" },
-    { label: t("openTasks"), value: data.totals.tasksOpen.toLocaleString(l), icon: CheckCircle2, color: "text-rose-500 bg-rose-500/10" }
+    { label: t("customers"), value: data?.totals.customers.toLocaleString(l), icon: Users, color: "text-blue-500 bg-blue-500/10" },
+    { label: t("vip"), value: data?.totals.vip.toLocaleString(l), icon: Crown, color: "text-amber-500 bg-amber-500/10" },
+    { label: t("revenue"), value: money(data?.totals.revenue, l), icon: DollarSign, color: "text-emerald-500 bg-emerald-500/10" },
+    { label: t("openDeals"), value: data?.totals.openDeals.toLocaleString(l), icon: Briefcase, color: "text-indigo-500 bg-indigo-500/10" },
+    { label: t("conversion"), value: `${data?.totals.conversionRate.toLocaleString(l)}%`, icon: TrendingUp, color: "text-purple-500 bg-purple-500/10" },
+    { label: t("openTasks"), value: data?.totals.tasksOpen.toLocaleString(l), icon: CheckCircle2, color: "text-rose-500 bg-rose-500/10" }
   ];
 
   return (

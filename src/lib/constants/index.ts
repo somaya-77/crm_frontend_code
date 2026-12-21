@@ -37,3 +37,9 @@ export const NAV = [
 
 // 
 
+export const accountsBtn = [
+    { label: "Login as Super Admin", email: "superadmin@example.com", password: "SuperAdmin@123" },
+    { label: "Login as Company Admin", email: "admin@demo.com", password: "Admin@12345" },
+    // { label: "Login as Super Manager", email: "manager@empops.io", password: "Manager@2026!" },
+    // { label: "Login as Super Employee", email: "employee@empops.io", password: "Employee@2026!" },
+];
