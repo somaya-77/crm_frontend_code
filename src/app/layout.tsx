@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 
 export const dynamicParams = false;
 
@@ -20,11 +20,13 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
 
-  const { locale } = await params;
-  // if (!hasLocale(routing.locales, locale)) notFound();
+  const locale = await getLocale();
+  if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages();
+
+
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning className={`${latin.variable} ${arabic.variable}`}>
       <body className="min-h-screen antialiased">
