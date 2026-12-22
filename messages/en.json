@@ -14,7 +14,8 @@
     "invoices": "Invoices",
     "team": "Team",
     "settings": "Settings",
-    "tenants": "Companies"
+    "tenants": "Companies",
+    "menu":"Menu"
   },
   "auth": {
     "title": "Sign in",
@@ -144,7 +145,12 @@
     "me": "Me",
     "add": "Add",
     "delete": "Delete",
-    "empty": "No tasks."
+    "empty": "No tasks.",
+    "edit":"Edit",
+    "deleteTitle":"Do you want delete this item?",
+    "update":"Update",
+    "cancel":"Cancel",
+    "deleteConfirm":"Do you sure to delete \"{title}\"?"
   },
   "invoices": {
     "title": "Invoices",
@@ -160,7 +166,8 @@
     "price": "Price",
     "save": "Save",
     "view":"View",
-    "delete":"Delete"
+    "delete":"Delete",
+    "markPaid": "Mark as paid"
   },
   "team": {
     "title": "Team",

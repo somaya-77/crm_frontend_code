@@ -60,6 +60,7 @@ export function KanbanBoard({
     setOpen(false);
     router.refresh();
   }
+
   return (
     <>
       {/* Header Action */}
@@ -71,11 +72,12 @@ export function KanbanBoard({
       </div>
 
       {/* Board Columns */}
-      <div className="flex gap-4 overflow-x-auto pb-6 pt-1">
+      <div className="flex h-[calc(100vh-11rem)] items-stretch gap-4 overflow-x-auto pb-2 pt-1">
         {stages.map((s) => {
           const items = deals.filter((d) => d.stageId === s.id);
           const total = items.reduce((a, d) => a + Number(d.value), 0);
           const isOver = overStage === s.id;
+          const stageColor = s.color || "#3b82f6";
 
           return (
             <section
@@ -87,21 +89,23 @@ export function KanbanBoard({
               }}
               onDragLeave={() => setOverStage((cur) => (cur === s.id ? null : cur))}
               onDrop={() => moveTo(s.id)}
-              className={`flex w-80 shrink-0 flex-col rounded-xl border border-border/60 bg-muted/25 transition-all duration-200 ${isOver ? "border-primary/60 bg-primary/5 ring-2 ring-primary/30" : ""
-                }`}
+              style={{ "--stage-color": stageColor } as React.CSSProperties}
+              className={`flex h-full w-80 shrink-0 flex-col overflow-hidden rounded-xl border border-border/60 bg-muted/25 transition-all duration-200 ${
+                isOver ? "border-primary/60 bg-primary/5 ring-2 ring-primary/30" : ""
+              }`}
             >
               {/* Colored Top Accent Bar */}
               <div
-                className="h-1 w-full rounded-t-xl"
-                style={{ backgroundColor: s.color || "#3b82f6" }}
+                className="h-1 w-full shrink-0 rounded-t-xl"
+                style={{ backgroundColor: stageColor }}
               />
 
               {/* Column Header */}
-              <header className="flex items-center justify-between border-b border-border/40 px-3.5 py-3">
+              <header className="flex shrink-0 items-center justify-between border-b border-border/40 px-3.5 py-3">
                 <div className="flex items-center gap-2">
                   <span
                     className="h-2.5 w-2.5 rounded-full shadow-sm"
-                    style={{ backgroundColor: s.color }}
+                    style={{ backgroundColor: stageColor }}
                   />
                   <h2 className="text-sm font-semibold tracking-tight text-foreground">
                     {stageName(s)}
@@ -115,8 +119,8 @@ export function KanbanBoard({
                 </span>
               </header>
 
-              {/* Cards Container */}
-              <div className="flex min-h-35 flex-1 flex-col gap-2.5 p-3">
+              {/* Cards Container (سكرول رأسي بلون المرحلة) */}
+              <div className="stage-scroll flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto p-3">
                 {items.length === 0 ? (
                   <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border/50 p-4 text-center text-xs text-muted-foreground">
                     {locale === "ar" ? "اسحب صفقة إلى هنا" : "Drop a deal here"}
@@ -133,12 +137,13 @@ export function KanbanBoard({
                           setDragId(null);
                           setOverStage(null);
                         }}
-                        className={`group relative cursor-grab rounded-lg border border-border/70 bg-card p-3.5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md active:cursor-grabbing ${isDragging ? "scale-[0.98] opacity-40" : ""
-                          }`}
+                        className={`group relative shrink-0 cursor-grab rounded-lg border border-border/70 bg-card p-3.5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md active:cursor-grabbing ${
+                          isDragging ? "scale-[0.98] opacity-40" : ""
+                        }`}
                       >
                         {/* Title + Drag Handle */}
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+                          <p className="font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
                             {d.title}
                           </p>
                           <GripVertical className="h-4 w-4 shrink-0 text-muted-foreground/40 group-hover:text-muted-foreground" />

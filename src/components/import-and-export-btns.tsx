@@ -31,7 +31,7 @@ export default function ImportAndExportBtns({  t, length }: {  t: any, length: n
             const sheet = wb.Sheets[wb.SheetNames[0]];
             const data = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
 
-            // trim header names so " الاسم " still matches
+            // trim header names so " name " still matches
             const normalized = data.map((row) =>
                 Object.fromEntries(Object.entries(row).map(([k, v]) => [k.trim(), v]))
             );

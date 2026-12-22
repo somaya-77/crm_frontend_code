@@ -27,7 +27,6 @@ export function LoginForm() {
 
   const onSubmit = async (data: LoginSchemaType) => {
     const { email, password } = data;
-    console.log("data", data);
     try {
       const response = await signIn("credentials", {
         email,
@@ -37,12 +36,10 @@ export function LoginForm() {
 
       if (!response?.ok) {
         toast.error(response?.error || "Login failed");
-        console.log("Login failed", response);
         return;
       }
 
       toast.success("Login successful!");
-      console.log("Login successful", response);
 
       router.push("/");
       router.refresh();

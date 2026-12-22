@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations  } from "next-intl/server";
 import { auth } from "@/auth";
 import { api } from "@/lib/api";
 import { dateFmt, money } from "@/lib/utils";
@@ -13,7 +13,6 @@ import SendMessageForm from "../_comp/send-message";
 
 export default async function CustomerPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
-  setRequestLocale(locale);
   const t = await getTranslations("customers");
   const session = await auth();
   const role = session!.user.role;
@@ -28,10 +27,12 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
   const fields = await api<Field[]>("/tenant/custom-fields");
   const tierLabel = { VIP: "VIP", NORMAL: t("tierNormal"), LOW: t("tierLow") };
   const waEnabled = !!session!.user.tenant?.plan.whatsapp;
-
+console.log("waEnabled",waEnabled)
+console.log("waEnabled",session!.user)
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="space-y-4 lg:col-span-2">
+        {/* Customer data by id */}
         <Card>
           <CardHeader className="pt-5">
             <div>
@@ -56,6 +57,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
           </CardContent>
         </Card>
 
+        {/* Activity */}
         <Card>
           <CardHeader><CardTitle>{t("timeline")}</CardTitle></CardHeader>
           <CardContent className="space-y-4">
@@ -72,6 +74,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
           </CardContent>
         </Card>
 
+        {/* Invoice */}
         <Card>
           <CardHeader><CardTitle>{t("invoices")}</CardTitle></CardHeader>
           <CardContent>
@@ -87,11 +90,13 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
       </div>
 
       <div className="space-y-4">
+        {/* Send message */}
         <Card>
           <CardHeader><CardTitle>{t("sendMessage")}</CardTitle></CardHeader>
           <CardContent><SendMessageForm customerId={c.id} whatsappEnabled={waEnabled} /></CardContent>
         </Card>
 
+        {/* Deals */}
         <Card>
           <CardHeader><CardTitle>{t("deals")}</CardTitle></CardHeader>
           <CardContent>
@@ -105,6 +110,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
           </CardContent>
         </Card>
 
+        {/* Message log */}
         <Card>
           <CardHeader><CardTitle>{t("messageLog")}</CardTitle></CardHeader>
           <CardContent>

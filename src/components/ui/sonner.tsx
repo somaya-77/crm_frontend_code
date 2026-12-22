@@ -24,12 +24,19 @@ const Toaster = ({ ...props }: ToasterProps) => {
         error: <OctagonXIcon className="size-4 text-destructive" />,
         loading: <Loader2Icon className="size-4 animate-spin text-primary" />,
       }}
+      toastOptions={{
+        classNames: {
+          toast:
+            "!bg-card !text-card-foreground !border !border-border !opacity-100 shadow-lg backdrop-blur-none",
+        },
+      }}
       style={
         {
-          "--normal-bg": "bg-card",
-          "--normal-text": "var(--popover-foreground)",
+          "--normal-bg": "var(--card)",
+          "--normal-text": "var(--card-foreground)",
           "--normal-border": "var(--border)",
           "--border-radius": "var(--radius)",
+          "--z-index": "9999",
         } as React.CSSProperties
       }
       {...props}

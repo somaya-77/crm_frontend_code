@@ -102,7 +102,7 @@ export default function Header({
 
                 <div className="hidden md:flex items-center gap-1.5">
                     <ThemeToggle />
-                    <LanguageSwitcher />
+                    {/* <LanguageSwitcher /> */}
                 </div>
 
                 <form action={logoutAction} className="shrink-0">

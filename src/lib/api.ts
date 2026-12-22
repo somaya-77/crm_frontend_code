@@ -6,7 +6,6 @@ const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:4000/api/v1";
 
 export async function api<T>(path: string): Promise<T> {
   const session = await auth();
-console.log("session:session",session)
   if (!session?.accessToken) {
     throw new Error("Unauthorized: missing access token");
   }
@@ -18,8 +17,6 @@ console.log("session:session",session)
     },
   });
 
-  console.log("ssssssss session", session)
-  console.log("ssssssss", res.status)
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));

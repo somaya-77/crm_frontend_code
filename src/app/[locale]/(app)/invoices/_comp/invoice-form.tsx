@@ -1,6 +1,6 @@
 "use client";
-// Imports
-import { useMemo, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import { Loader2, CirclePlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { call } from "@/lib/client-api";
@@ -8,44 +8,140 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { Path, useForm } from "react-hook-form";
-import { InvoiceDefaultValues, InvoiceFormValues, InvoiceSchema } from "@/lib/schemas/new-invoice.schema";
+import {
+  InvoiceDefaultValues,
+  InvoiceFormValues,
+  InvoiceSchema,
+} from "@/lib/schemas/new-invoice.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import DynamicForm from "@/components/text-fields/dynamic-form";
 import { toast } from "sonner";
+import { ItemsInv } from "@/lib/types";
 
-export function InvoiceForm({ customers }: { customers: { id: string; fullName: string }[] }) {
+const INVOICE_STATUSES = ["DRAFT", "SENT", "PAID"] as const;
+type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
+
+function toInvoiceStatus(status?: string | null): InvoiceStatus {
+  return INVOICE_STATUSES.includes(status as InvoiceStatus)
+    ? (status as InvoiceStatus)
+    : "DRAFT";
+}
+
+type InvoiceFormProps =
+  | {
+      mode?: "create";
+      customers: { id: string; fullName: string }[];
+      invoice?: never;
+      open?: boolean;
+      onOpenChange?: (open: boolean) => void;
+    }
+  | {
+      mode: "edit";
+      customers: { id: string; fullName: string }[];
+      invoice: ItemsInv | null;
+      open: boolean;
+      onOpenChange: (open: boolean) => void;
+    };
+
+export function InvoiceForm({
+  mode = "create",
+  customers,
+  invoice = null,
+  open: controlledOpen,
+  onOpenChange,
+}: InvoiceFormProps) {
   const t = useTranslations("invoices");
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
 
+  const isEdit = mode === "edit";
+  const isOpen = isEdit ? Boolean(controlledOpen) : internalOpen;
 
-  // React form hook
+  const setOpen = (next: boolean) => {
+    if (isEdit) {
+      onOpenChange?.(next);
+    } else {
+      setInternalOpen(next);
+    }
+  };
+
   const form = useForm<InvoiceFormValues>({
     resolver: zodResolver(InvoiceSchema),
     defaultValues: InvoiceDefaultValues,
   });
 
-  // Is submitting
   const { isSubmitting } = form.formState;
 
-  // Handle close
+  useEffect(() => {
+    if (!isOpen) return;
+
+    if (isEdit && invoice) {
+      const itemsList = Array.isArray(invoice)
+        ? (invoice as Array<{
+            qty?: number;
+            price?: number;
+            description?: string;
+          }>)
+        : [];
+      const firstItem = itemsList[0];
+
+      form.reset({
+        customerId: invoice.customer?.id ?? "",
+        qty: Number(firstItem?.qty ?? 1),
+        price: Number(firstItem?.price ?? invoice.amount ?? 0),
+        status: toInvoiceStatus(invoice.status),
+        description: firstItem?.description ?? "",
+      });
+    } else if (!isEdit) {
+      form.reset(InvoiceDefaultValues);
+    }
+  }, [isOpen, isEdit, invoice, form]);
+
   const handleClose = () => {
     setOpen(false);
-    form.reset();
+    form.reset(InvoiceDefaultValues);
   };
 
   async function onSubmit(data: InvoiceFormValues) {
-    const res = await call("invoices", "POST", {
-      ...data,
-      customerId: data.customerId || undefined
-    })
+    const qty = Number(data.qty);
+    const price = Number(data.price);
+
+    const items = [
+      {
+        description: data.description?.trim() || undefined,
+        qty,
+        price,
+      },
+    ];
+
+    const payload = isEdit
+      ? {
+          customerId: data.customerId || undefined,
+          status: data.status,
+          amount: Number((qty * price).toFixed(2)),
+          items,
+        }
+      : {
+          customerId: data.customerId || undefined,
+          status: data.status,
+          items,
+        };
+
+    const res =
+      isEdit && invoice
+        ? await call(`invoices/${invoice.id}`, "PATCH", payload)
+        : await call("invoices", "POST", payload);
 
     if (!res.ok) {
       toast.error(res.error || t("somethingWentWrong"));
       return;
     }
 
-    toast.success(t("createdSuccess") || "Customer added successfully");
+    toast.success(
+      isEdit
+        ? t("updatedSuccess") || "Invoice updated successfully"
+        : t("createdSuccess") || "Invoice created successfully"
+    );
     handleClose();
     router.refresh();
   }
@@ -104,27 +200,34 @@ export function InvoiceForm({ customers }: { customers: { id: string; fullName: 
 
   return (
     <>
- <Button className="py-5!" onClick={() => setOpen(true)}><CirclePlus />{t("create")}</Button>     
-  <Modal open={open} onClose={() => setOpen(false)} title={t("create")}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-          {invoiceInputs.map((input) => {
+      {!isEdit && (
+        <Button className="py-5!" onClick={() => setOpen(true)}>
+          <CirclePlus />
+          {t("create")}
+        </Button>
+      )}
 
-            return (
-              <DynamicForm
-                key={input.id}
-                form={form}
-                type={input.type}
-                label={t(input.label)}
-                name={input.name as Path<InvoiceFormValues>}
-                options={input.options}
-                required={input.required}
-              />
-            );
-          })}
+      <Modal
+        open={isOpen}
+        onClose={handleClose}
+        title={isEdit ? t("edit") : t("create")}
+      >
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+          {invoiceInputs.map((input) => (
+            <DynamicForm
+              key={input.id}
+              form={form}
+              type={input.type}
+              label={t(input.label)}
+              name={input.name as Path<InvoiceFormValues>}
+              options={input.options}
+              required={input.required}
+            />
+          ))}
 
           <Button type="submit" disabled={isSubmitting} className="w-full gap-2">
             {isSubmitting && <Loader2 size={16} className="animate-spin" />}
-            {isSubmitting ? t("saving") : t("save")}
+            {isSubmitting ? t("saving") : isEdit ? t("update") : t("save")}
           </Button>
         </form>
       </Modal>

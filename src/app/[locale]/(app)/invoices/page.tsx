@@ -1,17 +1,16 @@
 import { api } from "@/lib/api";
-import { Invoice } from "@/lib/types";
+import { ItemsInv } from "@/lib/types";
 import InvoiceTable from "./_comp/invoice-table";
 import { getTranslations } from "next-intl/server";
 import { InvoiceForm } from "./_comp/invoice-form";
 
-export default async function InvoicesPage({ params }: { params: Promise<{ locale: string }> }) {
-
+export default async function InvoicesPage() {
   // Translations
   const t = await getTranslations("invoices");
 
   // Fetch [invoices, customers]
   const [invoices, customers] = await Promise.all([
-    api<Invoice[]>("/invoices"),
+    api<{items: ItemsInv[]}>("/invoices"),
     api<{ items: { id: string; fullName: string }[] }>("/customers?pageSize=100")
   ]);
 
@@ -21,7 +20,7 @@ export default async function InvoicesPage({ params }: { params: Promise<{ local
         <h1 className="text-xl font-semibold">{t("title")}</h1>
         <InvoiceForm customers={customers.items} />
       </div>
-      <InvoiceTable invoices={invoices}/>
+      <InvoiceTable invoices={invoices.items} customers={customers.items}/>
     </div>
   );
 }

@@ -1,110 +1,68 @@
 "use client";
-// Imports
-import { useMemo } from "react";
-import { Invoice } from "@/lib/types";
-import { Link } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { dateFmt, money } from "@/lib/utils";
-import type { RowAction } from "@/lib/types";
-import { Badge } from "@/components/ui/badge";
-import { ColumnDef } from "@tanstack/react-table";
-import { Eye, CheckCircle, Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Modal } from "@/components/ui/modal";
+import { Field, Input, Select } from "@/components/ui/form";
+import { ItemsInv } from "@/lib/types";
 import { DataTable } from "@/components/table/data-table";
+import { UseInvoicesHook } from "@/lib/hooks/use-invoice";
+import { InvoiceForm } from "./invoice-form";
 
-export default function InvoiceTable({ invoices }: { invoices: Invoice[] }) {
-    // Locale
-    const locale = useLocale();
-    // Router
-    const router = useRouter();
-    // Translations
-    const tt = useTranslations("table");
-    const t = useTranslations("invoices");
-    // Type
-    type InvoiceRow = (typeof invoices)[number];
+export default function InvoiceTable({ invoices,customers }: { invoices: ItemsInv[];customers: { id: string; fullName: string }[]; }) {
+    // Hook
+    const { columns, tableLabels, rowActions, t, editingRow, setEditingRow, deletingRow, setDeletingRow, deleting, confirmDelete } = UseInvoicesHook(invoices)
+    return (
+        <>
+            <DataTable
+                data={invoices}
+                columns={columns}
+                labels={tableLabels}
+                rowActions={rowActions}
+            />
 
-    // Columns
-    const columns = useMemo<ColumnDef<InvoiceRow, Invoice>[]>(
-        () => [
-            {
-                accessorKey: "number",
-                header: t("number"),
-                cell: ({ row }) => <span className="font-medium">{row.original.number}</span>,
-            },
-            {
-                id: "customer",
-                accessorFn: (row) => row.customer.fullName,
-                header: t("customer"),
-                cell: ({ row }) => (
-                    <Link
-                        href={`/customers/${row.original.customer.id}`}
-                        className="hover:underline"
-                    >
-                        {row.original.customer.fullName}
-                    </Link>
-                ),
-            },
-            {
-                accessorKey: "issuedAt",
-                header: t("date"),
-                cell: ({ row }) => dateFmt(row.original.issuedAt, locale),
-            },
-            {
-                accessorKey: "amount",
-                header: t("amount"),
-                cell: ({ row }) => money(row.original.amount, locale),
-            },
-            {
-                accessorKey: "status",
-                header: t("status"),
-                cell: ({ row }) => (
-                    <Badge variant={row.original.status === "PAID" ? "success" : "neutral"}>
-                        {row.original.status}
-                    </Badge>
-                ),
-            },
-        ],
-        [locale, t]
+            {/* Edit Modal */}
+            <InvoiceForm
+                mode="edit"
+                customers={customers}
+                invoice={editingRow}
+                open={!!editingRow}
+                onOpenChange={(open) => {
+                    if (!open) setEditingRow(null);
+                }}
+            />
+
+            {/* Delete Confirmation Modal */}
+            <Modal
+                open={!!deletingRow}
+                onClose={() => setDeletingRow(null)}
+                title={t("deleteTitle")}
+            >
+                <div className="space-y-4">
+                    <p className="text-sm text-muted-foreground">
+                        {t("deleteConfirm", { title: deletingRow?.number ?? "" })}
+                    </p>
+                    <div className="flex justify-end gap-2">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setDeletingRow(null)}
+                            disabled={deleting}
+                        >
+                            {t("cancel")}
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="destructive"
+                            onClick={confirmDelete}
+                            disabled={deleting}
+                        >
+                            {t("delete")}
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
+        </>
     );
-
-    const tableLabels = {
-        search: tt("search"),
-        all: tt("all"),
-        reset: tt("reset"),
-        columns: tt("columns"),
-        actions: tt("actions"),
-        empty: t("empty"),
-        showing: tt("showing"),
-        of: tt("of"),
-        perPage: tt("perPage"),
-        first: tt("first"),
-        prev: tt("prev"),
-        next: tt("next"),
-        last: tt("last"),
-    };
-
-    const rowActions: RowAction<InvoiceRow>[] = [
-        {
-            label: t("view"), 
-            icon: <Eye size={14} />,
-            onClick: (row) => router.push(`/invoices/${row.id}`),
-        },
-        {
-            label: t("markPaid"),
-            icon: <CheckCircle size={14} />,
-            // onClick: (row) => markAsPaid(row.id),
-            onClick: (row) => router.push(`/invoices/${row.id}`),
-        },
-        {
-            label: t("delete"),
-            icon: <Trash2 size={14} />,
-            danger: true,
-            // onClick: (row) => handleDelete(row.id),
-            onClick: (row) => router.push(`/invoices/${row.id}`),
-
-        },
-    ];
-
-
-    return (<DataTable data={invoices} columns={columns} labels={tableLabels} rowActions={rowActions} />)
 }
+
+

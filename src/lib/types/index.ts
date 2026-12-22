@@ -76,13 +76,19 @@ export type TenantData = {
 export type FieldDef = { id: string; key: string; label: string; type: string };
 export type StageDef = { id: string; name: string; nameAr: string | null; color: string; isWon: boolean; isLost: boolean };
 
+
+// Items
+export type ItemsTasks = { id: string; title: string; dueAt: string | null; done: boolean; customer: { id: string; fullName: string } | null; assignee: { id: string; name: string } | null };
+
 // Task
-export type Task = { id: string; title: string; dueAt: string | null; done: boolean; customer: { id: string; fullName: string } | null; assignee: { id: string; name: string } | null };
+export type Task = {items: ItemsTasks[]}
 
 // Team
 export type Member = { id: string; name: string; email: string; role: string; isActive: boolean; managerId: string | null };
 
 
 // Invoice
-export type Invoice = { id: string; number: string; amount: string; status: string; issuedAt: string; customer: { id: string; fullName: string } };
+export type ItemsInv = { id: string; number: string; amount: string; status: string; issuedAt: string; customer: { id: string; fullName: string } };
+
+export type Invoice = {items: ItemsInv[]}
 
