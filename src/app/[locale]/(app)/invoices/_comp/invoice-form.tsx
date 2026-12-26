@@ -27,7 +27,7 @@ function toInvoiceStatus(status?: string | null): InvoiceStatus {
     : "DRAFT";
 }
 
-type InvoiceFormProps =
+export type InvoiceFormProps =
   | {
       mode?: "create";
       customers: { id: string; fullName: string }[];
