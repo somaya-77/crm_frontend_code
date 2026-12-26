@@ -1,58 +1,55 @@
 "use client";
 
-// Imports
 import { toast } from "sonner";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { accountsBtn } from "@/lib/constants";
+import { useParams } from "next/navigation";
 
 export default function ExploreAccounts() {
-    // Router
-    const router = useRouter()
-    // Transition state for handling login
-    const [isPending, startTransition] = useTransition();
-
-    // State 
+    const params = useParams<{ locale?: string }>();
+    const locale = params?.locale || "en";
     const [loadingIndex, setLoadingIndex] = useState<number | null>(null);
-    
-    // Handle login for the selected account
-    const handleLogin = (email: string, password: string, index: number) => {
+
+    const handleLogin = async (email: string, password: string, index: number) => {
+        if (loadingIndex !== null) return;
         setLoadingIndex(index);
 
-        startTransition(async () => {
+        try {
             const result = await signIn("credentials", {
                 email,
                 password,
                 redirect: false,
             });
 
-            if (result?.error) {
+            if (!result || result.error || !result.ok) {
                 toast.error("Invalid email or password");
                 setLoadingIndex(null);
                 return;
             }
 
             toast.success("Sign in successful");
-            router.push("/");
-            router.refresh();
-        });
+            window.location.assign(`/${locale}`);
+        } catch {
+            toast.error("Something went wrong");
+            setLoadingIndex(null);
+        }
     };
 
     return (
-        <div className="flex flex-col items-center justify-center w-full p-8 ">
+        <div className="flex flex-col items-center justify-center w-full p-8">
             <h2 className="text-xl font-bold mb-6 text-center">Explore using accounts</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 w-full max-w-sm">
                 {accountsBtn.map((acc, index) => (
                     <Button
-                    className="min-w-50"
+                        className="min-w-50"
                         key={index}
                         variant="outline"
-                        isLoading={isPending && loadingIndex === index}
+                        disabled={loadingIndex !== null}
                         onClick={() => handleLogin(acc.email, acc.password, index)}
                     >
-                        {acc.label}
+                        {loadingIndex === index ? "Signing in..." : acc.label}
                     </Button>
                 ))}
             </div>

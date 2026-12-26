@@ -25,29 +25,32 @@ export function LoginForm() {
     defaultValues: defaultValue,
   });
 
-  const onSubmit = async (data: LoginSchemaType) => {
-    const { email, password } = data;
-    try {
-      const response = await signIn("credentials", {
-        email,
-        password,
-        redirect: false,
-      });
+ const onSubmit = async (data: LoginSchemaType) => {
+  const { email, password } = data;
+  setLoading(true);
+  setError(false);
+  try {
+    const response = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
 
-      if (!response?.ok) {
-        toast.error(response?.error || "Login failed");
-        return;
-      }
-
-      toast.success("Login successful!");
-
-      router.push("/");
-      router.refresh();
-
-    } catch (err) {
-      toast.error("Something went wrong");
+    if (!response?.ok) {
+      setError(true);
+      toast.error(response?.error || "Login failed");
+      return;
     }
-  };
+
+    toast.success("Login successful!");
+    window.location.assign("/en");
+  } catch {
+    setError(true);
+    toast.error("Something went wrong");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <Card className="w-full max-w-sm">
