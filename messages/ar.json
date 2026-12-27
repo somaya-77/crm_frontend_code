@@ -235,5 +235,41 @@
     "adminEmail": "بريد مدير الشركة",
     "adminPassword": "كلمة مرور مؤقتة",
     "save": "إنشاء"
+  },
+  "messages": {
+    "search": "ابحث بالاسم أو رقم الهاتف...",
+    "noThreads": "لا توجد محادثات",
+    "selectThread": "اختر محادثة لبدء المراسلة",
+    "emptyThread": "لا توجد رسائل بعد",
+    "placeholder": "اكتب رسالتك هنا...",
+    "send": "إرسال",
+    "sent": "تم إرسال الرسالة بنجاح",
+    "sendFailed": "فشل إرسال الرسالة",
+    "loadFailed": "فشل تحميل الرسائل",
+    "templates": "القوالب الجاهزة"
+  },
+  "profile": {
+    "accountInfo": "بيانات الحساب",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "joinedAt": "تاريخ الانضمام",
+    "saveChanges": "حفظ التغييرات",
+    "nameTooShort": "يجب أن لا يقل الاسم عن حرفين",
+    "saveFailed": "فشل تحديث البيانات",
+    "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+    "security": "الأمان وكلمة المرور",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور الجديدة",
+    "updatePassword": "تحديث كلمة المرور",
+    "passwordTooShort": "يجب أن لا تقل كلمة المرور عن 8 أحرف",
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+    "passwordFailed": "فشل تحديث كلمة المرور",
+    "passwordUpdated": "تم تحديث كلمة المرور بنجاح"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "empty": "لا توجد إشعارات حالياً"
   }
 }

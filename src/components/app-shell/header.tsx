@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Menu, PanelLeftClose, PanelLeftOpen, LogOut } from "lucide-react";
 import { Button } from "../ui/button";
 import ActionIcons from "./action-icons";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AppShellProps } from "./app-shell";
 import { logoutAction } from "@/lib/actions";
 import { useSession } from "next-auth/react";
@@ -33,7 +33,9 @@ export default function Header({
     setCollapsed,
 }: Props) {
     const tc = useTranslations("common");
+    const locale = useLocale();
     const { data: session } = useSession();
+    const logoutWithLocale = logoutAction.bind(null, locale);
 
     return (
         <header className="sticky top-0 z-30 flex h-16 items-center border-b border-border/70 bg-card/95 backdrop-blur supports-backdrop-filter:bg-card/80">
@@ -105,8 +107,10 @@ export default function Header({
                     {/* <LanguageSwitcher /> */}
                 </div>
 
-                <form action={logoutAction} className="shrink-0">
+
+                <form action={logoutWithLocale} className="shrink-0">
                     <Button
+                        type="submit"
                         size="sm"
                         variant="outline"
                         className="h-8 gap-1.5 rounded-lg px-2.5 text-xs sm:px-3"

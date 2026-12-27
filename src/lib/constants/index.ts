@@ -1,12 +1,6 @@
-import { Building2, CheckSquare, FileText, KanbanSquare, LayoutDashboard, Bell, MailSearch, Settings, UserCog, Users } from "lucide-react";
+import { Building2, CheckSquare, FileText, KanbanSquare, LayoutDashboard, Settings, UserCog, Users } from "lucide-react";
 
 export const ASSIGN_ROLES = ["COMPANY_ADMIN"];
-// Header
-export const actionIcons = [
-    { id: 1, icon: Settings, href: '/settings' },
-    { id: 2, icon: Bell, href: '/notifications' },
-    { id: 3, icon: MailSearch, href: '/messages' },
-]
 
 // Dashboard
 export const TIER_COLORS: Record<string, string> = { VIP: "#e9b44c", NORMAL: "#5b8def", LOW: "#94a3b8" };

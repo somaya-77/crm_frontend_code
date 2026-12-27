@@ -72,7 +72,7 @@ export function KanbanBoard({
       </div>
 
       {/* Board Columns */}
-      <div className="flex h-[calc(100vh-11rem)] items-stretch gap-4 overflow-x-auto pb-2 pt-1">
+      <div className="flex h-[calc(100vh-11rem)] items-stretch gap-4 custom-scrollbar divide-y divide-border/50 overflow-y-auto overscroll-contain scrollbar-gutter-stable pb-2 pt-1">
         {stages.map((s) => {
           const items = deals.filter((d) => d.stageId === s.id);
           const total = items.reduce((a, d) => a + Number(d.value), 0);

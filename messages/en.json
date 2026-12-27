@@ -15,7 +15,7 @@
     "team": "Team",
     "settings": "Settings",
     "tenants": "Companies",
-    "menu":"Menu"
+    "menu": "Menu"
   },
   "auth": {
     "title": "Sign in",
@@ -37,10 +37,9 @@
     "actions": "Actions",
     "view": "View",
     "search": "search",
-
-    "empty":"empty",
-    "prev":"prev",
-    "next":"next"
+    "empty": "empty",
+    "prev": "prev",
+    "next": "next"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -146,11 +145,11 @@
     "add": "Add",
     "delete": "Delete",
     "empty": "No tasks.",
-    "edit":"Edit",
-    "deleteTitle":"Do you want delete this item?",
-    "update":"Update",
-    "cancel":"Cancel",
-    "deleteConfirm":"Do you sure to delete \"{title}\"?"
+    "edit": "Edit",
+    "deleteTitle": "Do you want delete this item?",
+    "update": "Update",
+    "cancel": "Cancel",
+    "deleteConfirm": "Do you sure to delete \"{title}\"?"
   },
   "invoices": {
     "title": "Invoices",
@@ -165,8 +164,8 @@
     "qty": "Quantity",
     "price": "Price",
     "save": "Save",
-    "view":"View",
-    "delete":"Delete",
+    "view": "View",
+    "delete": "Delete",
     "markPaid": "Mark as paid"
   },
   "team": {
@@ -237,5 +236,41 @@
     "adminEmail": "Company admin email",
     "adminPassword": "Temporary password",
     "save": "Create"
+  },
+  "messages": {
+    "search": "Search customers or phone...",
+    "noThreads": "No conversations found",
+    "selectThread": "Select a conversation to start messaging",
+    "emptyThread": "No messages yet",
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "sent": "Message sent successfully",
+    "sendFailed": "Failed to send message",
+    "loadFailed": "Failed to load messages",
+    "templates": "Templates"
+  },
+  "profile": {
+    "accountInfo": "Account Information",
+    "name": "Full Name",
+    "email": "Email Address",
+    "joinedAt": "Joined",
+    "saveChanges": "Save Changes",
+    "nameTooShort": "Name must be at least 2 characters",
+    "saveFailed": "Failed to update profile",
+    "profileUpdated": "Profile updated successfully",
+    "security": "Security",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "updatePassword": "Update Password",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "passwordsMismatch": "Passwords do not match",
+    "passwordFailed": "Failed to update password",
+    "passwordUpdated": "Password updated successfully"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications right now"
   }
 }
