@@ -5,7 +5,7 @@ import MessagesView, { MessageThread, TemplateItem } from "./message-view";
 type SearchParams = Promise<{ customerId?: string }>;
 
 async function getJson<T>(path: string, cookieHeader: string): Promise<T | null> {
-    const baseUrl = process.env.BACKEND_URL || "http://localhost:3000";
+    const baseUrl = process.env.AUTH_URL;
     try {
         const res = await fetch(`${baseUrl}/api/proxy/${path}`, {
             headers: { cookie: cookieHeader },
