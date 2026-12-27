@@ -4,7 +4,7 @@ import ProfileView, { ProfileData } from "./profile-view";
 
 export default async function ProfilePage() {
     const cookieHeader = (await cookies()).toString();
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const baseUrl = process.env.BACKEND_URL || "http://localhost:3000";
 
     let profile: ProfileData | null = null;
     try {
